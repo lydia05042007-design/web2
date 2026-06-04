@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Solar System Explorer</title>
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      margin: 0;
+      padding: 20px;
+      transition: background-color 0.5s;
+      color: #fff;
+      background-color: #1c1c1c; /* professional dark background */
+    }
+
+    .container {
+      max-width: 800px;
+      margin: auto;
+      background-color: #2c2c2c; /* subtle dark card */
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.5);
+      text-align: center;
+    }
+
+    h1 {
+      font-size: 2em;
+      margin-bottom: 10px;
+      color: #ffd700; /* elegant gold */
+    }
+
+    h2 {
+      margin: 10px 0;
+      font-size: 1.6em;
+      color: #ffffff;
+    }
+
+    p {
+      font-size: 1em;
+      line-height: 1.5;
+      color: #ddd;
+    }
+
+    img {
+      width: 250px;
+      margin: 20px 0;
+      border-radius: 50%;
+      border: 3px solid #fff;
+      transition: transform 0.3s;
+      cursor: pointer;
+    }
+
+    img:hover {
+      transform: scale(1.05);
+    }
+
+    button {
+      background-color: #ffd700;
+      color: #1c1c1c;
+      border: none;
+      padding: 10px 20px;
+      margin: 5px;
+      font-size: 1em;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: transform 0.2s, background-color 0.3s;
+    }
+
+    button:hover {
+      transform: scale(1.05);
+      background-color: #e6c200;
+    }
+
+    #planetInfo {
+      font-style: italic;
+      margin-top: 10px;
+    }
+
+    .learnMoreBtn {
+      background-color: #4caf50; /* professional green */
+    }
+
+    .learnMoreBtn:hover {
+      background-color: #3e8e41;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Solar System Explorer</h1>
+    <p>Explore the planets of our Solar System. Navigate using the buttons below and click "Learn More" for detailed info.</p>
+
+    <h2 id="planetName">Mercury</h2>
+    <img id="planetImage" src="https://upload.wikimedia.org/wikipedia/commons/4/4a/Mercury_in_true_color.jpg" alt="Planet">
+    <p id="planetInfo">Mercury is the closest planet to the Sun and is the smallest planet in our Solar System.</p>
+
+    <div>
+      <button id="prevBtn">Previous Planet</button>
+      <button id="nextBtn">Next Planet</button>
+      <button id="learnMoreBtn" class="learnMoreBtn">Learn More</button>
+    </div>
+  </div>
+
+  <script>
+    const planets = [
+      {
+        name: "Mercury",
+        img: "https://upload.wikimedia.org/wikipedia/commons/4/4a/Mercury_in_true_color.jpg",
+        info: "Mercury is the closest planet to the Sun and is the smallest planet in our Solar System.",
+        color: "#4b4b4b",
+        link: "https://en.wikipedia.org/wiki/Mercury_(planet)"
+      },
+      {
+        name: "Venus",
+        img: "https://upload.wikimedia.org/wikipedia/commons/e/e5/Venus-real_color.jpg",
+        info: "Venus has a thick, toxic atmosphere and is the hottest planet in our Solar System.",
+        color: "#6e5b3e",
+        link: "https://en.wikipedia.org/wiki/Venus"
+      },
+      {
+        name: "Earth",
+        img: "https://upload.wikimedia.org/wikipedia/commons/9/97/The_Earth_seen_from_Apollo_17.jpg",
+        info: "Earth is the only planet known to support life, with water covering 71% of its surface.",
+        color: "#2e4a4a",
+        link: "https://en.wikipedia.org/wiki/Earth"
+      },
+      {
+        name: "Mars",
+        img: "https://upload.wikimedia.org/wikipedia/commons/0/02/OSIRIS_Mars_true_color.jpg",
+        info: "Mars is known as the Red Planet due to its reddish appearance caused by iron oxide.",
+        color: "#8b3e2f",
+        link: "https://en.wikipedia.org/wiki/Mars"
+      },
+      {
+        name: "Jupiter",
+        img: "https://upload.wikimedia.org/wikipedia/commons/e/e2/Jupiter.jpg",
+        info: "Jupiter is the largest planet and has a giant storm known as the Great Red Spot.",
+        color: "#5b4a36",
+        link: "https://en.wikipedia.org/wiki/Jupiter"
+      },
+      {
+        name: "Saturn",
+        img: "https://upload.wikimedia.org/wikipedia/commons/c/c7/Saturn_during_Equinox.jpg",
+        info: "Saturn is famous for its beautiful rings made of ice and rock particles.",
+        color: "#7f6e5a",
+        link: "https://en.wikipedia.org/wiki/Saturn"
+      },
+      {
+        name: "Uranus",
+        img: "https://upload.wikimedia.org/wikipedia/commons/3/3d/Uranus2.jpg",
+        info: "Uranus rotates on its side and is a pale blue color due to methane in its atmosphere.",
+        color: "#4b6e7f",
+        link: "https://en.wikipedia.org/wiki/Uranus"
+      },
+      {
+        name: "Neptune",
+        img: "https://upload.wikimedia.org/wikipedia/commons/5/56/Neptune_Full.jpg",
+        info: "Neptune is a deep blue planet with strong winds and is the farthest planet from the Sun.",
+        color: "#1f3c5b",
+        link: "https://en.wikipedia.org/wiki/Neptune"
+      }
+    ];
+
+    let currentIndex = 0;
+
+    const planetName = document.getElementById('planetName');
+    const planetImage = document.getElementById('planetImage');
+    const planetInfo = document.getElementById('planetInfo');
+    const learnMoreBtn = document.getElementById('learnMoreBtn');
+
+    function showPlanet(index) {
+      const planet = planets[index];
+      planetName.textContent = planet.name;
+      planetImage.src = planet.img;
+      planetInfo.textContent = planet.info;
+      document.body.style.backgroundColor = planet.color;
+      learnMoreBtn.onclick = () => {
+        window.open(planet.link, "_blank");
+      };
+    }
+
+    document.getElementById('nextBtn').addEventListener('click', () => {
+      currentIndex = (currentIndex + 1) % planets.length;
+      showPlanet(currentIndex);
+    });
+
+    document.getElementById('prevBtn').addEventListener('click', () => {
+      currentIndex = (currentIndex - 1 + planets.length) % planets.length;
+      showPlanet(currentIndex);
+    });
+
+    // Initialize first planet
+    showPlanet(currentIndex);
+  </script>
+</body>
+</html>
